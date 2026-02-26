@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Painel de Tabuadas Dinâmico</title>
+</head>
+<body>
+    <h1>Painel de Tabuadas</h1>
+    <button onclick="gerarTabuadas()">Gerar Tabuadas</button>
+    <div id="resultado"></div>
+    <script>
+
+    function gerarTabuadas() {
+
+            let conteudo = "";
+            
+            for (let n = 1; n <= 12; n++) {
+
+                conteudo += `<div class="card">`;
+                conteudo += `<h3>Tabuada do ${n}</h3>`;
+
+                for (let multiplicador = 1; multiplicador <= 10; multiplicador++) {
+
+                    let resultado = n * multiplicador;
+                    conteudo += `<p>${n} x ${multiplicador} = ${resultado}</p>`;
+                }
+                conteudo += `</div>`;
+            }
+            document.getElementById("resultado").innerHTML = conteudo;
+        }
+        </script>
+</body>
+</html>
